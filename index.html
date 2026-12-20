@@ -214,13 +214,29 @@
 <p><a href="decisions/presentation-ac.pdf#page=11">Pistes de négociation · diapositive 11</a> · <a href="decisions/tableau-ac.pdf">Tableau officiel des coûts 2025</a></p></details>
 </section>
 <section id="simulateur"><div class="wrap">
-<div class="label">Simulateur • Brioude</div><h2>Et sur ma taxe foncière ?</h2>
-<p>Quel serait l’effet d’un nouveau partage des coûts ? Choisis une économie hypothétique pour la ville. Le calcul suppose qu’elle est entièrement utilisée pour réduire la part communale. Les 400 000 € et la base de 2 000 € proposés au départ sont des exemples.</p>
+<div class="label">Simulateur • Brioude</div><h2>Et si Brioude ne payait plus seule ?</h2>
+<p>Brioude finance seule des équipements fréquentés par tout le territoire. Si les autres communes ou la communauté de communes en prenaient une partie à leur charge, la ville pourrait baisser son taux de taxe foncière. Ce simulateur montre ce que cela changerait sur votre avis d’imposition.</p>
 <div class="sim"><div>
-<label for="saving">Économie annuelle pour la ville</label><strong id="amount"></strong><input type="range" min="0" max="1000000" step="10000" value="400000" id="saving">
-<label for="base">Base imposable du bâti en euros</label><input id="base" type="number" min="0" step="any" value="2000"></div>
-<div aria-live="polite"><b>Baisse annuelle estimée pour cette base</b><strong id="result"></strong><span id="rate"></span></div></div>
-<p class="note">Scénario théorique à bases 2025 constantes. Un point de taux représente environ 120 000 € de recettes brutes selon l’étude. Seule la part communale est simulée, hors compensations et éventuel report sur d’autres impôts. Aucune baisse n’est acquise.</p>
+<label for="base"><span class="step">1</span>Votre base imposable</label>
+<input id="base" type="number" min="0" step="any" value="2000" inputmode="decimal">
+<p class="sim-help">Sur votre avis de taxe foncière, colonne « Commune », ligne « Base ». Pas d’avis sous la main ? Gardez 2 000 €.</p>
+<span class="sim-label"><span class="step">2</span>Ce qui serait partagé</span>
+<div class="presets" role="group" aria-label="Scénarios de partage">
+<button type="button" data-v="212288">La médiathèque<small>212 288 €</small></button>
+<button type="button" data-v="191387">Les stades<small>191 387 €</small></button>
+<button type="button" data-v="597058">La moitié de la culture et du sport<small>597 058 €</small></button>
+<button type="button" data-v="1194115">Toute la culture et le sport<small>1 194 115 €</small></button>
+</div>
+<label for="saving" class="sim-help">Ou choisissez un montant annuel : <b id="amount"></b></label>
+<input type="range" min="0" max="1400000" step="1" value="597058" id="saving">
+</div>
+<div aria-live="polite">
+<b>Votre taxe foncière baisserait d’environ</b><strong id="result"></strong><span class="per">par an</span>
+<p id="rate" class="sim-rate"></p>
+<div class="gauge" aria-hidden="true"><div id="gauge"></div></div>
+<p id="gaugeText" class="sim-help"></p>
+</div></div>
+<p class="note"><b>Comment c’est calculé.</b> En 2025, un point de taux de taxe foncière rapporte 120 133 € à Brioude (base communale de 12 013 287 €, DGFiP). Le montant partagé divisé par 120 133 € donne la baisse de taux possible, appliquée ensuite à votre base. Les coûts sont ceux du budget 2025 de la ville, recettes déduites. La « moitié » reprend la règle des 50 % d’usagers extérieurs retenue en 2015 pour les équipements alors transférés. Le calcul suppose que tout le montant sert à baisser le taux, à bases constantes, sur la seule part communale. Ce n’est pas une promesse : aucun partage n’est décidé.</p>
 </div></section>
 <section id="sources" class="wrap"><div class="label">Transparence</div><h2>Sources et méthode</h2>
 <p>Ce site citoyen indépendant reprend une analyse fournie sur les finances du Brivadois. Les liens ci-dessous permettent de poursuivre la vérification. Les 27 taux communaux du foncier bâti ont été contrôlés dans le fichier de la DGFiP, colonne C, par code Insee. La comparaison multiplie la base indiquée par chaque taux et arrondit les résultats au centime. La trésorerie, les coûts municipaux et les évolutions financières proviennent de la synthèse citoyenne et restent à rapprocher des comptes originaux. Le classeur comparatif et le rapport financier complet restent à vérifier.</p>

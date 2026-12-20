@@ -67,13 +67,21 @@ function bars(id,items,max=items[0][1]){
 bars('culture',[['Actions culturelles',252383],['Médiathèque',212288],['Musées',200648],['Stades',191387],['Salles de sport et gymnases',124251],['Théâtres et spectacles',102870],['Autres dépenses sportives',99426],['Patrimoine',10862]])
 bars('taxes',[['Population de référence',39.1],['Foncier bâti intercommunal',51],['GEMAPI sur le bâti',49.8],['Ordures ménagères (TEOM)',50.5],['CFE (produits connus)',64.4]],100)
 bars('clect',[['Pompiers (SDIS)',721536],['Aquabulle',534824],['École de musique',322918],['Développement économique',296100],['Enfance et jeunesse',235670],['Tourisme',200892],['Salles de sport',153447],['Urbanisme (PLUi)',87636],['Aire des gens du voyage',87369],['Portage des repas',73319],['Cinéma',66264],['Mission locale',42600],['Colibri',38868],['Bus France Services et numérique',20039],['Téléalarme',12993]])
+const POINT=120133, MEDIANE=34.81, TAUX=45.9
 function simulate(){
-  const points=el('saving').valueAsNumber/120000
-  const base=el('base').valueAsNumber
-  el('amount').textContent=euro(el('saving').valueAsNumber)
-  el('result').textContent=base>=0&&Number.isFinite(base*points)?euro(base*points/100):'Base invalide'
-  el('rate').textContent='Taux communal simulé de '+number(45.9-points,2)+' % contre 45,90 % en 2025.'
+  const saving=el('saving').valueAsNumber, base=el('base').valueAsNumber
+  const points=saving/POINT, gap=TAUX-MEDIANE
+  el('amount').textContent=euro(saving)
+  el('result').textContent=base>=0&&Number.isFinite(base)?euro(Math.round(base*points/100)):'Base invalide'
+  el('rate').textContent='Le taux communal passerait de 45,90 % à '+number(Math.max(TAUX-points,0),2)+' %.'
+  const share=Math.min(points/gap,1)
+  el('gauge').style.width=(share*100)+'%'
+  el('gaugeText').textContent=points>=gap
+    ?'Brioude retrouverait le taux médian des 26 autres communes (34,81 %).'
+    :'Cela comble '+number(share*100)+' % de l’écart avec le taux médian des 26 autres communes (34,81 %). Il faudrait 1,33 M€ pour le combler entièrement.'
+  document.querySelectorAll('.presets button').forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.v===saving)))
 }
+document.querySelectorAll('.presets button').forEach(btn=>btn.onclick=()=>{el('saving').value=btn.dataset.v;simulate()})
 el('saving').oninput=el('base').oninput=simulate
 simulate()
 // Comparaison à base imposable constante, indépendante du scénario budgétaire.

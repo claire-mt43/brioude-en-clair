@@ -163,3 +163,19 @@ td:first-child{white-space:normal;min-width:135px;max-width:145px}
 @media(max-width:720px){.shares small{margin-top:10px}.cash-compare{grid-template-columns:1fr}.cash-compare b{font-size:29px}}
 @media print{.cover .cash-compare b{color:var(--ink)}}
 .cash-title{grid-column:1/-1;font:600 13px/1.4 Arial,sans-serif;letter-spacing:.04em;opacity:.82}
+
+.sim label,.sim .sim-label{display:flex;align-items:center;gap:10px;font-weight:bold;margin-top:6px}
+.sim .step{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#ffc18a;color:#123f37;font:bold 14px Arial,sans-serif;flex:none}
+#simulateur .sim-help{font-size:14.5px;color:#cfe0d8;margin:4px 0 18px}
+.sim label.sim-help{font-weight:normal;margin:16px 0 0;display:block}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}
+.presets button{background:#ffffff12;border:1px solid #ffffff40;border-radius:10px;color:#fff;padding:11px 12px;text-align:left;font-weight:600;line-height:1.3}
+.presets button small{display:block;font-weight:normal;color:#ffc18a;margin-top:3px}
+.presets button:hover{background:#ffffff22}
+.presets button[aria-pressed=true]{background:#ffc18a;color:#123f37;border-color:#ffc18a}
+.presets button[aria-pressed=true] small{color:#123f37}
+#simulateur .per{display:block;color:#e2eee8;margin-top:-6px}
+#simulateur .sim-rate{font-size:17px;color:#fff;margin:18px 0 10px}
+.gauge{height:10px;background:#ffffff26;border-radius:6px;overflow:hidden}
+.gauge div{height:100%;background:#ffc18a;transition:width .2s}
+@media(max-width:560px){.presets{grid-template-columns:1fr}}
