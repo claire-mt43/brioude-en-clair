@@ -22,8 +22,8 @@ html{scroll-padding-top:96px}
 .site-head :focus-visible{outline:3px solid #dc7038;outline-offset:3px}
 .site-head .skip{position:absolute;top:-150px;background:white;padding:12px}
 .site-head .skip:focus{top:12px;left:4%;z-index:2}
-@media(min-width:1121px){html{scroll-padding-top:138px}}
-@media(max-width:1120px){
+@media(min-width:1250px){html{scroll-padding-top:138px}}
+@media(max-width:1249px){
  .site-head .bar-inner{min-height:67px;flex-wrap:wrap;gap:0}
  .site-head .brand{font-size:clamp(21px,5.4vw,27px);min-height:66px;gap:4px}
  .site-head .brand svg{width:30px}
@@ -41,7 +41,7 @@ html{scroll-padding-top:96px}
  .site-head .nav-toggle[aria-expanded=false]+.panel{display:none}
  .site-head .panel .local-links{background:transparent}
 }
-@media(min-width:1121px){
+@media(min-width:1250px){
  .site-head .bar-inner{display:grid;width:100%;grid-template-columns:1fr minmax(0,min(92%,1170px)) 1fr;gap:0}
  .site-head .brand,.site-head .pages{grid-row:1;grid-column:2;min-height:77px}
  .site-head .brand{justify-self:start}
@@ -50,3 +50,10 @@ html{scroll-padding-top:96px}
  .site-head .local-links{grid-column:1/-1}
 }
 @media print{.site-head{display:none}}
+.site-head .site-identity{grid-area:1/2;justify-self:start;display:grid;justify-items:start;gap:2px;padding:6px 0}
+.site-head .site-identity .brand{grid-area:auto;min-height:0}
+.site-head .site-identity time{color:#536b62;font:normal 12px/1.3 Arial,sans-serif;white-space:nowrap}
+@media(max-width:1249px){
+ .site-head .site-identity .brand svg{height:33px}
+ .site-head .site-identity time{font-size:11px}
+}

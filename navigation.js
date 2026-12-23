@@ -1,5 +1,20 @@
 (() => {
   const header = document.querySelector('.site-head');
+  // Date éditoriale du site, à actualiser lors de la prochaine révision.
+  const updated = document.createElement('time');
+  updated.dateTime = '2026-12-23T16:28:00+01:00';
+  const date = new Date(updated.dateTime);
+  const zone = { timeZone: 'Europe/Paris' };
+  const day = date.toLocaleDateString('fr-FR', zone);
+  const hour = date.toLocaleTimeString('fr-FR', { ...zone, hour: '2-digit', minute: '2-digit' });
+  updated.textContent = `Mis à jour le ${day} à ${hour}`;
+  updated.title = 'Dernière mise à jour du site, heure de Paris';
+  const brand = header.querySelector('.brand');
+  const identity = document.createElement('div');
+  identity.className = 'site-identity';
+  brand.before(identity);
+  identity.append(brand, updated);
+
   const panel = header.querySelector('.panel');
   const toggle = document.createElement('button');
   toggle.type = 'button';
@@ -26,6 +41,6 @@
       if (!header.contains(event.target)) expand(false);
     });
   }
-  matchMedia('(max-width:1120px)').addEventListener('change', () => expand(false));
+  matchMedia('(max-width:1249px)').addEventListener('change', () => expand(false));
   window.addEventListener('pageshow', () => expand(false));
 })();
