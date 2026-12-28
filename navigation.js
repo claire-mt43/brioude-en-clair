@@ -41,6 +41,16 @@
       if (!header.contains(event.target)) expand(false);
     });
   }
+  // Menu déroulant « Dossiers » (sur grand écran ; sur mobile, la liste est toujours dépliée).
+  for (const drop of header.querySelectorAll('.drop')) {
+    const btn = drop.querySelector('.drop-btn');
+    const ouvrir = open => btn.setAttribute('aria-expanded', String(open));
+    btn.addEventListener('click', () => ouvrir(btn.getAttribute('aria-expanded') !== 'true'));
+    drop.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { ouvrir(false); btn.focus(); event.stopPropagation(); }
+    });
+    for (const type of ['click', 'focusin']) document.addEventListener(type, event => { if (!drop.contains(event.target)) ouvrir(false); });
+  }
   matchMedia('(max-width:1249px)').addEventListener('change', () => expand(false));
   window.addEventListener('pageshow', () => expand(false));
 })();
