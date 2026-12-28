@@ -2,7 +2,7 @@
   const header = document.querySelector('.site-head');
   // Date éditoriale du site, à actualiser lors de la prochaine révision.
   const updated = document.createElement('time');
-  updated.dateTime = '2026-12-28T20:42:00+01:00';
+  updated.dateTime = '2026-12-28T21:07:00+01:00';
   const date = new Date(updated.dateTime);
   const zone = { timeZone: 'Europe/Paris' };
   const day = date.toLocaleDateString('fr-FR', zone);
